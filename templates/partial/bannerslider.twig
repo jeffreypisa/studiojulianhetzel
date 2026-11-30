@@ -1,18 +1,17 @@
 <section id="banner" class="pb-banner toon_md text-white {{ post.banner_layout }} mb-20">
 	<div class="bannerslider js-slick-bannerslider">
 		{% for item in post.get_field('banner_artikelen') %}
-			<a href="{{ item.link }}" class="item">		
+			{% set hero_image = Image(item.thumbnail) %}
+			<a href="{{ item.link }}" class="item" data-image-effect-hero>
 				<div class="fill-space d-flex align-items-center justify-content-center">
 					{% if item.thumbnail_portret %}
-						<div class="d-flex d-md-none bg-cover align-items-center justify-content-center" style="background-image: url({{ Image(item.thumbnail_portret).src }})">
-						</div>
-						<div class="d-none d-md-flex bg-cover d-flex align-items-center justify-content-center" style="background-image: url({{ Image(item.thumbnail).src }})">
-						</div>
-					{% else %}
-						<div class="bg-cover d-flex align-items-center justify-content-center" style="background-image: url({{ Image(item.thumbnail).src }})">
+						{% set portrait_image = Image(item.thumbnail_portret) %}
+						<div class="d-flex d-md-none bg-cover align-items-center justify-content-center" style="background-image: url({{ portrait_image.src }})" data-image-effect-source="{{ portrait_image.src|e('html_attr') }}">
 						</div>
 					{% endif %}
-					<div class="caption">{{ Image(item.thumbnail).caption }}</div>
+					<div class="bg-cover {{ item.thumbnail_portret ? 'd-none d-md-flex' : 'd-flex' }} align-items-center justify-content-center" style="background-image: url({{ hero_image.src }})" data-image-effect-source="{{ hero_image.src|e('html_attr') }}">
+					</div>
+					<div class="caption">{{ hero_image.caption }}</div>
 					<div class="itemtitle text-{{ item.home_slider_titel_kleur }}">
 						{% if not item.home_slider_titel_hide %}
 							<h2 class="h1 mb-0">

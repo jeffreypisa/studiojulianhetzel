@@ -34,15 +34,17 @@
 				<div class="bannerslider js-slick-bannerslider">
 					{% for item in post.get_field('slider') %}
 						{% if item.acf_fc_layout == 'afbeelding' %}
-							<div class="item">
+							{% set hero_image = Image(item.afbeelding) %}
+							<div class="item" data-image-effect-hero>
 								<div class="fill-space d-flex align-items-center justify-content-center">
-									<div class="bg-cover {% if item.afbeelding_mobile %}d-none d-sm-flex{% endif %} align-items-center justify-content-center" style="background-image: url({{ Image(item.afbeelding).src }})">
+									<div class="bg-cover {% if item.afbeelding_mobile %}d-none d-sm-flex{% endif %} align-items-center justify-content-center" style="background-image: url({{ hero_image.src }})" data-image-effect-source="{{ hero_image.src|e('html_attr') }}">
 									</div>
 									{% if item.afbeelding_mobile %}
-										<div class="bg-cover d-flex d-sm-none align-items-center justify-content-center" style="background-image: url({{ Image(item.afbeelding_mobile).src }})">
+										{% set mobile_image = Image(item.afbeelding_mobile) %}
+										<div class="bg-cover d-flex d-sm-none align-items-center justify-content-center" style="background-image: url({{ mobile_image.src }})" data-image-effect-source="{{ mobile_image.src|e('html_attr') }}">
 										</div>
 									{% endif %}
-									<div class="caption">{{ Image(item.afbeelding).caption }}</div>
+									<div class="caption">{{ hero_image.caption }}</div>
 								</div>
 							</div>
 						{% endif %}
@@ -56,7 +58,7 @@
 		<section class="content">
 			<div class="container-fluid">
 				<div class="row">
-					<div class="col-md-6 mb-3">
+					<div class="col-md-6 mb-3" data-image-effect-content>
 						{% if post.kolom_1 %}
 							<div class="line"></div>
 							{{ post.get_field('kolom_1') }}
@@ -115,12 +117,12 @@
 						<div class="line"></div>
 						<div class="row mb-md-3">
 							{% if post.credits_kolom_1 %}
-							<div class="col-md">
+							<div class="col-md" data-image-effect-content>
 								{{ post.get_field('credits_kolom_1') }}
 							</div>
 							{% endif %}
 							{% if post.credits_kolom_2 %}
-							<div class="col-md">
+							<div class="col-md" data-image-effect-content>
 								{{ post.get_field('credits_kolom_2') }}
 							</div>
 							{% endif %}

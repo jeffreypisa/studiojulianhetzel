@@ -8,6 +8,7 @@ include 'lib/cpt.php';
 include 'lib/gutenberg.php';
 include 'lib/includes.php';
 include 'lib/optionspage.php';
+include 'lib/image-effects.php';
 include 'lib/svg.php';
 include 'lib/timber.php';
 include 'lib/filetypes.php';

@@ -1,0 +1,15 @@
+.studio-image-effect-canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	pointer-events: none;
+}
+
+img.studio-image-effect-active {
+	opacity: 0 !important;
+}
+
+.bg-cover.studio-image-effect-active {
+	background-image: none !important;
+}
